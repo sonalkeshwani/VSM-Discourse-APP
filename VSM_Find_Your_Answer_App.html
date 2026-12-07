@@ -1,0 +1,383 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><title>VSM Find Your Answer – Editor</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600&display=swap"><style id="vsm-css">/* VOICE gentle, devotional, clear  IDEA a prayer-book index: themes, then questions, then the clips that answer
+   PICTURE the theme cards themselves  COLOUR lavender, ink violet, rose and gold accents  TYPE Dancing Script titles, Inter text
+   LAYOUT themes grid -> question list -> ranked video cards */
+.vsmb{--sky:#f3effb;--cloud:#fbf9fe;--ink:#3d2763;--text:#4a3a66;--muted:#75688f;--violet:#8c70c4;--rose:#e296ba;--gold:#c99a3a;--line:#ded4ef;
+ --fd:"Dancing Script","Segoe Script",cursive;--fb:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:radial-gradient(900px 400px at 90% -10%,rgba(226,150,186,.22),transparent 70%),radial-gradient(800px 420px at -10% 8%,rgba(140,112,196,.2),transparent 70%),var(--sky);
+ color:var(--text);font:16px/1.55 var(--fb);border-radius:20px;padding:32px 18px 40px;text-align:left}
+.vsmb *,.vsmb *::before,.vsmb *::after{box-sizing:border-box;min-width:0}
+.vsmb [hidden]{display:none!important}
+.vsmb .wrap{max-width:900px;margin:0 auto;display:grid;gap:24px}
+.vsmb .kicker{font-size:13px;color:var(--muted);font-weight:600}
+.vsmb h1{margin:4px 0 0;font:700 clamp(40px,8vw,60px)/1.05 var(--fd);color:var(--ink);border:0;padding:0;background:none}
+.vsmb .lede{margin:8px 0 0;max-width:62ch}
+.vsmb .lede b{color:var(--ink);font-weight:600}
+.vsmb button{font:inherit;cursor:pointer;color:inherit}
+.vsmb :focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.vsmb .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.vsmb .th{display:grid;gap:4px;align-content:start;text-align:left;min-height:118px;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:var(--cloud);box-shadow:0 10px 28px -20px rgba(61,39,99,.55);transition:transform .15s,border-color .15s}
+.vsmb .th:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vsmb .th .nm{font:700 27px/1.1 var(--fd);color:var(--ink)}
+.vsmb .th .bq{font-size:14px;color:var(--text)}
+.vsmb .th .ct{font-size:13px;color:var(--muted);margin-top:auto}
+.vsmb .panel{display:grid;gap:14px;background:var(--cloud);border:1px solid var(--line);border-radius:20px;padding:22px clamp(14px,3vw,26px)}
+.vsmb .ph{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.vsmb .ph h2{margin:0;font:700 clamp(30px,5vw,40px)/1.1 var(--fd);color:var(--ink);border:0;padding:0;background:none}
+.vsmb .ph p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.vsmb .back{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;min-height:40px}
+.vsmb .back:hover{border-color:var(--violet)}
+.vsmb .qs{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.vsmb .qs>li{border-top:1px solid var(--line)}
+.vsmb .qb{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:14px 4px;min-height:48px;font-size:17px;font-weight:500;color:var(--ink)}
+.vsmb .qb::before{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--violet);border-bottom:2px solid var(--violet);transform:rotate(-45deg);transition:transform .2s}
+.vsmb .qb[aria-expanded=true]::before{transform:rotate(45deg)}
+.vsmb .qb:hover{color:var(--violet)}
+.vsmb .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:4px 0 20px 21px}
+.vsmb .vc{display:grid;grid-template-rows:auto 1fr;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--text);transition:border-color .15s,transform .15s}
+.vsmb .vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vsmb .th2{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#8c70c4,#e296ba);display:grid;place-items:center}
+.vsmb .th2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vsmb .th2 .ttl{padding:0 14px;font:700 22px/1.15 var(--fd);color:#fff;text-align:center}
+.vsmb .play{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:rgba(61,39,99,.85);display:grid;place-items:center}
+.vsmb .play::after{content:"";margin-left:3px;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.vsmb .badge{position:absolute;left:10px;top:10px;background:var(--gold);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px}
+.vsmb .vb{display:grid;gap:4px;padding:12px 14px 14px;align-content:start}
+.vsmb .vt{font-weight:600;color:var(--ink);line-height:1.3}
+.vsmb .vm{font-size:13px;color:var(--muted)}
+.vsmb .vw{font-size:13.5px;color:var(--text);border-left:3px solid var(--rose);padding-left:8px;margin-top:4px}
+.vsmb .foot{font-size:14px;color:var(--muted);text-align:center}
+.vsmb .foot a{color:var(--ink)}
+@media(max-width:600px){.vsmb{padding:24px 12px 32px;border-radius:0}.vsmb .vids{padding-left:0}.vsmb .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.vsmb .th{min-height:0;padding:14px}.vsmb .th .bq{display:none}.vsmb .th .nm{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.vsmb *{transition:none!important}}
+
+.vsmb .tools{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.vsmb .btn{border:0;border-radius:999px;padding:10px 20px;min-height:44px;background:var(--ink);color:#fff!important;font-weight:600}
+.vsmb .btn:hover{background:var(--violet)}
+.vsmb .btn:disabled{opacity:.45;cursor:default;background:var(--ink)}
+.vsmb .btn2{border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;background:#fff;font-weight:500}
+.vsmb .btn2:hover{border-color:var(--violet)}
+.vsmb .btn2.on{background:var(--ink);border-color:var(--ink);color:#fff!important}
+.vsmb .bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(251,249,254,.96);border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 10px 30px -20px rgba(61,39,99,.7)}
+.vsmb .bar .st{font-size:14px;color:var(--muted);margin-right:auto;padding:0 6px}
+.vsmb .bar .st b{color:var(--ink)}
+.vsmb .note{background:#fff6e3;border:1px solid #efd9a6;border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.vsmb input[type=text],.vsmb input[type=search],.vsmb select,.vsmb textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px;width:100%}
+.vsmb input:focus,.vsmb select:focus,.vsmb textarea:focus{border-color:var(--violet);outline:none;box-shadow:0 0 0 3px rgba(140,112,196,.18)}
+.vsmb .lbl{font-size:13px;color:var(--muted);display:grid;gap:4px}
+.vsmb .ib{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:16px;line-height:1;color:var(--ink)}
+.vsmb .ib:hover{border-color:var(--violet)}
+.vsmb .ib:disabled{opacity:.35;cursor:default}
+.vsmb .ib.del{color:#a3364f}
+.vsmb .ib.del:hover,.vsmb .danger:hover{border-color:#a3364f}
+.vsmb .danger{color:#a3364f!important}
+.vsmb .danger.arm{background:#a3364f;color:#fff!important;border-color:#a3364f}
+.vsmb .th.add{place-items:center;align-content:center;border-style:dashed;background:transparent;box-shadow:none}
+.vsmb .th.add .nm{font:600 16px/1.3 var(--fb);color:var(--violet)}
+.vsmb .edh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+.vsmb .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vsmb .eq{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:q}
+.vsmb .eqi{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;display:grid;gap:10px}
+.vsmb .eqh{display:flex;gap:6px;align-items:center}
+.vsmb .eqh input{font-weight:600}
+.vsmb .num{flex:none;width:28px;font-size:14px;color:var(--muted);text-align:center}
+.vsmb .lks{display:grid;gap:6px;padding-left:34px}
+.vsmb .lk{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:8px;border-radius:10px;background:var(--sky)}
+.vsmb .lk.extra{opacity:.6}
+.vsmb .rk{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+.vsmb .lk.extra .rk{background:var(--muted)}
+.vsmb .lt{font-weight:600;color:var(--ink);font-size:15px;line-height:1.3}
+.vsmb .lt small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.vsmb .lk .note2{grid-column:2/4}
+.vsmb .lk .note2 input{min-height:36px;font-size:14px;padding:6px 8px}
+.vsmb .lk .acts{display:flex;gap:4px}
+.vsmb .empty{font-size:14px;color:#a3364f;padding:4px 0}
+.vsmb .pick{position:relative;padding-left:34px}
+.vsmb .res{display:grid;gap:2px;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:4px;max-height:320px;overflow:auto}
+.vsmb .res:empty{display:none}
+.vsmb .res button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;min-height:40px}
+.vsmb .res button:hover,.vsmb .res button:focus{background:var(--sky)}
+.vsmb .res small{color:var(--muted)}
+.vsmb .lib{display:grid;gap:8px}
+.vsmb .li{display:grid;grid-template-columns:minmax(0,2.4fr) 110px 90px minmax(0,1.6fr) auto;gap:8px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.vsmb .li .use{font-size:13px;color:var(--muted);white-space:nowrap}
+.vsmb .addv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) 110px 90px minmax(0,1.6fr);gap:10px;align-items:end;padding:14px;border-radius:14px;background:var(--sky)}
+.vsmb .err{color:#a3364f;font-size:14px}
+.vsmb .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font-size:15px;z-index:20;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);max-width:90vw}
+.vsmb .modal{position:fixed;inset:0;background:rgba(30,20,50,.45);display:grid;place-items:center;z-index:30;padding:16px}
+.vsmb .modal>div{background:#fff;border-radius:18px;padding:20px;width:min(720px,100%);display:grid;gap:12px}
+.vsmb .modal textarea{min-height:220px;font:13px/1.4 ui-monospace,Menlo,monospace}
+@media(max-width:720px){.vsmb .edh{grid-template-columns:minmax(0,1fr)}.vsmb .li,.vsmb .addv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vsmb .li .t,.vsmb .addv .u,.vsmb .addv .t{grid-column:1/-1}.vsmb .lks,.vsmb .pick{padding-left:0}.vsmb .eqh{flex-wrap:wrap}.vsmb .eqh input{flex:1 1 100%;order:-1}.vsmb .bar .st{flex-basis:100%}}
+.vsmb .bar .btn,.vsmb .bar .btn2{padding:7px 13px;min-height:40px;font-size:15px}
+.vsmb a.btn2{text-decoration:none;display:inline-grid;place-items:center;color:var(--ink)}
+.vsmb .chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);padding-left:34px;cursor:pointer}
+.vsmb .chk input{width:20px;height:20px;accent-color:#3d2763}
+.vsmb a.ib{text-decoration:none;font-size:13px}
+@media(max-width:720px){.vsmb .chk{padding-left:0}}
+</style><div id="vsmb-root" data-mode="app"></div><script type="application/json" id="vsm-data">{"themes":[{"n":"Self-worth & inner strength","b":"How do I value and love myself?","qs":[{"q":"I always think negatively about myself. How do I stop?","v":[{"id":"S4aaVuF4WRU","m":""},{"id":"dUTYrmnnNv8","m":"How do I stop negative thinking?"},{"id":"m7bv7qAsvOY","m":"How do I feel good about myself?"}]},{"q":"Is joy my true nature, or something I must earn?","v":[{"id":"SZSyUSgcfww","m":"Is bliss my true nature?"},{"id":"DUI2zqAFEfI","m":"How do I find joy that does not depend on anything?"},{"id":"WkmoiIXzTIE","m":"How do I recognise my true worth?"}]},{"q":"How do I love myself even with my flaws?","v":[{"id":"m7bv7qAsvOY","m":""},{"id":"F-cQJtjD4rw","m":"Why is it important to love myself?"},{"id":"S4aaVuF4WRU","m":"Why do I underestimate myself?"}]},{"q":"Is it selfish to love myself?","v":[{"id":"F-cQJtjD4rw","m":""},{"id":"m7bv7qAsvOY","m":"Do I need a reason to love myself?"}]},{"q":"Why do I need likes and praise to feel good?","v":[{"id":"UAqDg81Cc0c","m":"Why do I need likes on social media to feel good?"},{"id":"55j35CRzhCA","m":"How do I feel worthy without success?"},{"id":"rJFbVnL7aRE","m":"How do I feel good about myself without others?"}]},{"q":"Do I have a divine spark in me?","v":[{"id":"WkmoiIXzTIE","m":""},{"id":"esKtDjgC9eQ","m":""},{"id":"8SoaX4kQeXw","m":"Is perfection already within me?"}]},{"q":"Why do I feel small around successful people?","v":[{"id":"rJFbVnL7aRE","m":"How do I stop feeling small around successful people?"},{"id":"55j35CRzhCA","m":"How do I feel worthy without success?"},{"id":"UAqDg81Cc0c","m":"How do I stop worrying about what people think?"}]},{"q":"Am I worth less if I have low marks or a small salary?","v":[{"id":"55j35CRzhCA","m":"Am I worth less if I have low marks?"},{"id":"HnB1kLmJs0c","m":"Is my love for my child based on his marks?"},{"id":"eO7HlonODeE","m":"Is success only about money and jobs?"}]},{"q":"Why do I feel something is missing in me?","v":[{"id":"8SoaX4kQeXw","m":""},{"id":"esKtDjgC9eQ","m":""},{"id":"kVzPJOUxL9Y","m":"Why do I feel I have nothing?"}]},{"q":"How do I discover my hidden strengths?","v":[{"id":"kIpvh3-EfGw","m":""},{"id":"kVzPJOUxL9Y","m":"How do I discover my hidden talents?"},{"id":"kHraYmUij0A","m":"How do I find the strengths of my team members?"}]},{"q":"Who am I beyond my job and family?","v":[{"id":"whGeLOVNoPM","m":""},{"id":"WkmoiIXzTIE","m":""},{"id":"PsmqnmKNEhs","m":""}]},{"q":"Is my life random, or is there a reason I was born?","v":[{"id":"r59oT7xJWp4","m":"Is there a reason I was born?"},{"id":"dGUdnivJvhc","m":"What is the purpose of life?"},{"id":"ambfPyMy67o","m":"Why is human birth rare?"}]},{"q":"How do I build inner strength?","v":[{"id":"kIpvh3-EfGw","m":""},{"id":"esKtDjgC9eQ","m":""}]},{"q":"How do I stay unshaken when things go wrong?","v":[{"id":"kIpvh3-EfGw","m":""},{"id":"h49Icq4plTI","m":"How do I stay balanced in life?"}]},{"q":"Why do skills alone not make a person confident?","v":[{"id":"kIpvh3-EfGw","m":""}]},{"q":"How do I stop feeling incomplete?","v":[{"id":"esKtDjgC9eQ","m":""},{"id":"8SoaX4kQeXw","m":""}]}]},{"n":"True happiness","b":"How can I be truly happy?","qs":[{"q":"Why am I not happy even after getting everything?","v":[{"id":"m2AI7egO-10","m":""},{"id":"DUI2zqAFEfI","m":"Can I be happy for no reason?"},{"id":"aLZYOBlTlQI","m":"Why does a high salary not make me happy?"}]},{"q":"Who is the happiest person?","v":[{"id":"m2AI7egO-10","m":""},{"id":"DUI2zqAFEfI","m":"Can I be happy for no reason?"}]},{"q":"Why do I always feel sad?","v":[{"id":"m2AI7egO-10","m":""},{"id":"dUTYrmnnNv8","m":"Does attitude really change how life feels?"},{"id":"UbFi_ZRbNZA","m":""}]},{"q":"Can I be happy for no reason at all?","v":[{"id":"DUI2zqAFEfI","m":"Can I be happy for no reason?"},{"id":"m2AI7egO-10","m":"Why are children happy for no reason?"},{"id":"SZSyUSgcfww","m":"Can I be happy without success?"}]},{"q":"Why does my mood depend on what happens around me?","v":[{"id":"DUI2zqAFEfI","m":"Why does my mood depend on events?"},{"id":"h49Icq4plTI","m":""}]},{"q":"How do I stop waiting for good things to happen before I feel happy?","v":[{"id":"UbFi_ZRbNZA","m":"Why do I wait for something to happen to be happy?"},{"id":"DUI2zqAFEfI","m":"Can I be happy for no reason?"},{"id":"NQWOtMfH3-s","m":"Why should I be thankful to be alive?"}]},{"q":"How do I stop taking life for granted?","v":[{"id":"NQWOtMfH3-s","m":""},{"id":"ambfPyMy67o","m":"What should I do with my life?"}]},{"q":"How do I find joy that does not depend on anything?","v":[{"id":"DUI2zqAFEfI","m":""},{"id":"UbFi_ZRbNZA","m":"Why does my happiness depend on others?"},{"id":"SZSyUSgcfww","m":"Why is joy inside me and not outside?"}]},{"q":"Can joy make my work better?","v":[{"id":"_WUeYMJ61P0","m":"How do I work from a place of joy?"},{"id":"vG2yh1RgXiA","m":"How do I turn routine work into joy?"},{"id":"dIsReUS63O4","m":"Why does work done with passion not tire me?"}]},{"q":"How do I stop negative thinking?","v":[{"id":"dUTYrmnnNv8","m":""},{"id":"S4aaVuF4WRU","m":"I always think negatively about myself. How do I stop?"}]},{"q":"How do I see opportunities in problems?","v":[{"id":"dUTYrmnnNv8","m":""},{"id":"DizSrDQ8AxI","m":"How do I see meaning in ordinary work?"}]},{"q":"How can I become a calming presence for others?","v":[{"id":"KzZqsP4cRnY","m":"How do I develop a calming presence?"},{"id":"uZgpGikgZ6I","m":"How do I let go of people gracefully?"}]}]},{"n":"Stress & inner peace","b":"Why am I so tired and stressed, and how do I find peace?","qs":[{"q":"Why do I feel tired all the time?","v":[{"id":"WEtcBjGUlcc","m":"Why is my mind always tired?"},{"id":"1FQjXjZ5Dxo","m":"Why do I feel empty and tired?"},{"id":"93lrk9zOOxc","m":"Why do I feel guilty when I rest?"}]},{"q":"How do I stop overthinking?","v":[{"id":"WEtcBjGUlcc","m":""},{"id":"Ttsl6BiZ4BU","m":""}]},{"q":"I cannot sleep because of tension. What should I do?","v":[{"id":"WEtcBjGUlcc","m":"Why can I not sleep because of thoughts?"},{"id":"DUI2zqAFEfI","m":"Can I be happy for no reason?"},{"id":"Ttsl6BiZ4BU","m":"Why can I not stay focused on the present?"}]},{"q":"Why does fighting my circumstances exhaust me?","v":[{"id":"WyTAmWOTypw","m":""},{"id":"h49Icq4plTI","m":"How do I stop fighting with my own situation?"},{"id":"0WiQSnKy4sI","m":"How do I stop fighting with life?"}]},{"q":"How do I stay calm through the ups and downs of life?","v":[{"id":"h49Icq4plTI","m":"How do I stay calm through ups and downs?"},{"id":"WyTAmWOTypw","m":"How do I stay calm in difficulties?"},{"id":"hfQTt_HD5Qw","m":"Why do I keep asking why me?"}]},{"q":"How do I stop resisting change?","v":[{"id":"0WiQSnKy4sI","m":""},{"id":"WyTAmWOTypw","m":"How do I stop resisting what is happening?"}]},{"q":"Life is unfair to me. Why do I keep asking, why me?","v":[{"id":"hfQTt_HD5Qw","m":"Why do I keep asking why me?"},{"id":"h49Icq4plTI","m":"How do I stay balanced in life?"}]},{"q":"How do I accept what I cannot change?","v":[{"id":"hfQTt_HD5Qw","m":""},{"id":"NyQWgbAqaAc","m":"I did not get the job I wanted. How do I move on?"}]},{"q":"Why do I feel guilty when I rest?","v":[{"id":"93lrk9zOOxc","m":""},{"id":"1FQjXjZ5Dxo","m":"How do I stop feeling exhausted?"}]},{"q":"How do I stop worrying about the future and dwelling on the past?","v":[{"id":"Ttsl6BiZ4BU","m":"How do I stop dwelling on my past?"},{"id":"sINEClCI-CQ","m":"How do I deal with fear of the future?"}]},{"q":"How do I recharge myself when I feel drained?","v":[{"id":"1FQjXjZ5Dxo","m":"How do I recharge myself?"},{"id":"93lrk9zOOxc","m":"Why does rest mean something only to the hardworking?"},{"id":"dIsReUS63O4","m":"Why does work feel like a burden?"}]},{"q":"How do I stop regretting what I did not get?","v":[{"id":"NyQWgbAqaAc","m":"Why do I keep regretting what I did not get?"},{"id":"hfQTt_HD5Qw","m":"How do I accept what I cannot change?"}]}]},{"n":"Joy in work","b":"How do I find joy and meaning in my work?","qs":[{"q":"My job is boring. How do I enjoy it?","v":[{"id":"vG2yh1RgXiA","m":""},{"id":"DizSrDQ8AxI","m":"I hate my job. What should I do?"},{"id":"dIsReUS63O4","m":"How do I enjoy my work without feeling tired?"}]},{"q":"How do I stay interested in a dull class or lecture?","v":[{"id":"vG2yh1RgXiA","m":"How do I stay interested in a dull lecture?"},{"id":"Mz3EmwZcdxo","m":""},{"id":"mKs4E3cHBoU","m":"How do I become curious?"}]},{"q":"I hate my job. What should I do?","v":[{"id":"DizSrDQ8AxI","m":""},{"id":"voXEF2PkYok","m":"How do I love my job?"},{"id":"vG2yh1RgXiA","m":"My job is boring. How do I enjoy it?"}]},{"q":"Why does the same work feel like a burden to one person and music to another?","v":[{"id":"DizSrDQ8AxI","m":"Why do I feel my job is a burden?"},{"id":"_WUeYMJ61P0","m":"How do I work from a place of joy?"}]},{"q":"How do I balance work and family?","v":[{"id":"dIsReUS63O4","m":""},{"id":"g8E4G2wd-TU","m":"How do I balance work and children?"},{"id":"Ttsl6BiZ4BU","m":""}]},{"q":"I have lost my hobbies and laughter because of work. What do I do?","v":[{"id":"dIsReUS63O4","m":"Why do I lose my hobbies and laughter at work?"},{"id":"1FQjXjZ5Dxo","m":""}]},{"q":"How do I stay motivated every day?","v":[{"id":"Eq9lckkSf9Y","m":""},{"id":"djYpGDxcTVo","m":""},{"id":"dGUdnivJvhc","m":""}]},{"q":"How do I stop procrastinating?","v":[{"id":"Eq9lckkSf9Y","m":""},{"id":"djYpGDxcTVo","m":""},{"id":"JABCsAPK-y8","m":""}]},{"q":"Is money the most important thing in life?","v":[{"id":"aLZYOBlTlQI","m":""},{"id":"i1hjtdRFojo","m":""},{"id":"eO7HlonODeE","m":"Is success only about a good job and money?"}]},{"q":"Should I choose a job for money or for passion?","v":[{"id":"aLZYOBlTlQI","m":""},{"id":"Eq9lckkSf9Y","m":"How do I work with passion?"},{"id":"dGUdnivJvhc","m":"Am I spending my life only on comfort?"}]},{"q":"I do not know what to do with my career. What should I do?","v":[{"id":"sINEClCI-CQ","m":""},{"id":"PraGwArzRXA","m":"Why should everyone not be the same?"}]},{"q":"How do I take one step at a time when the future is uncertain?","v":[{"id":"sINEClCI-CQ","m":"How do I take one step at a time?"},{"id":"Ttsl6BiZ4BU","m":"How do I stop worrying about the future?"}]},{"q":"What am I getting out of all this hard work?","v":[{"id":"i1hjtdRFojo","m":""},{"id":"0qJH8pyx5ac","m":""}]},{"q":"How do I work without asking what I get in return?","v":[{"id":"i1hjtdRFojo","m":""},{"id":"0qJH8pyx5ac","m":""}]},{"q":"How do I stop getting distracted?","v":[{"id":"Mz3EmwZcdxo","m":""}]},{"q":"Why do I lose focus in the middle of important work?","v":[{"id":"Mz3EmwZcdxo","m":""},{"id":"Ttsl6BiZ4BU","m":"Why can I not stay focused on the present?"}]},{"q":"What did Krishna tell Arjuna about distraction?","v":[{"id":"Mz3EmwZcdxo","m":""}]},{"q":"How do I stop worrying about results at work?","v":[{"id":"0qJH8pyx5ac","m":""},{"id":"ZKvnEW2yavE","m":"How do I stop worrying about results?"}]}]},{"n":"Purpose of life","b":"What is the purpose of my life?","qs":[{"q":"What should be the aim of my life?","v":[{"id":"dGUdnivJvhc","m":""},{"id":"djYpGDxcTVo","m":""},{"id":"voXEF2PkYok","m":"What makes life a celebration?"}]},{"q":"Is life only about earning and spending?","v":[{"id":"dGUdnivJvhc","m":""},{"id":"aLZYOBlTlQI","m":"Is earning money the purpose of life?"},{"id":"eO7HlonODeE","m":"Is success only about a good job and money?"}]},{"q":"Why do I feel my life has no direction?","v":[{"id":"dGUdnivJvhc","m":""},{"id":"sINEClCI-CQ","m":"How do I decide which path to take?"}]},{"q":"How can every day feel like a celebration?","v":[{"id":"voXEF2PkYok","m":"How do I celebrate life every day?"},{"id":"NQWOtMfH3-s","m":"How do I celebrate my life?"}]},{"q":"How do I escape the rat race?","v":[{"id":"eO7HlonODeE","m":""},{"id":"aLZYOBlTlQI","m":""},{"id":"55j35CRzhCA","m":""}]},{"q":"Why am I always competing with others?","v":[{"id":"eO7HlonODeE","m":""},{"id":"lF88Fjq_8XQ","m":"How do I stop being compared by others?"},{"id":"rJFbVnL7aRE","m":"How do I feel good about myself without others?"}]},{"q":"How do I define success for myself?","v":[{"id":"eO7HlonODeE","m":""},{"id":"i1hjtdRFojo","m":""},{"id":"55j35CRzhCA","m":"How do I value myself beyond success?"}]},{"q":"Why is human life said to be rare and precious?","v":[{"id":"ambfPyMy67o","m":"Why is human life precious?"},{"id":"NQWOtMfH3-s","m":"Why is human life special?"}]},{"q":"How do I make my life count?","v":[{"id":"ambfPyMy67o","m":""},{"id":"dGUdnivJvhc","m":"What is the purpose of life?"}]},{"q":"How do I stop doing things half-heartedly?","v":[{"id":"faxJt3TL7Tg","m":""},{"id":"0qJH8pyx5ac","m":""},{"id":"dIsReUS63O4","m":"Why does work done with passion not tire me?"}]},{"q":"Why am I not making progress despite working hard?","v":[{"id":"y-zc9gbhMUo","m":"Why am I not making progress despite hard work?"},{"id":"faxJt3TL7Tg","m":"How do I master my work?"}]},{"q":"How do my own beliefs hold me back?","v":[{"id":"y-zc9gbhMUo","m":"How do my beliefs hold me back?"},{"id":"S4aaVuF4WRU","m":"How do I stop putting myself down?"}]},{"q":"How do I find a goal big enough to keep me going?","v":[{"id":"djYpGDxcTVo","m":""},{"id":"dGUdnivJvhc","m":"How do I find meaning in life?"}]}]},{"n":"Knowledge & wisdom","b":"How do I gain real knowledge and wisdom?","qs":[{"q":"How do I learn the secrets of life?","v":[{"id":"02JqBFrXQA4","m":""},{"id":"63o5ovSqTCo","m":"How do I love learning?"},{"id":"PsmqnmKNEhs","m":"Why should I look for the truth of life?"}]},{"q":"Can serving others teach me about life?","v":[{"id":"02JqBFrXQA4","m":"How can serving others teach me about life?"},{"id":"KzZqsP4cRnY","m":"How can I become a person others look up to?"}]},{"q":"What is the story of Satyakama Jabala?","v":[{"id":"02JqBFrXQA4","m":""}]},{"q":"Who was Nachiketa, and what did he ask Yama?","v":[{"id":"VEjdOuQQOIY","m":"What did Nachiketa ask Yama?"},{"id":"PsmqnmKNEhs","m":"Who was Nachiketa?"}]},{"q":"How do I start searching for the truth of life?","v":[{"id":"PsmqnmKNEhs","m":"How do I search for truth?"},{"id":"nrxMs7aku_I","m":"How do I find my own truth?"},{"id":"whGeLOVNoPM","m":"How do I find my true self?"}]},{"q":"Is it okay to question my parents and teachers?","v":[{"id":"VEjdOuQQOIY","m":""},{"id":"5gEcRG81Mto","m":"Is it good for students to question their teachers?"}]},{"q":"Why are people afraid of asking questions?","v":[{"id":"VEjdOuQQOIY","m":""},{"id":"5gEcRG81Mto","m":"Why is questioning good for learning?"}]},{"q":"How do I study for knowledge rather than marks?","v":[{"id":"mKs4E3cHBoU","m":""},{"id":"63o5ovSqTCo","m":"How do I respect knowledge?"},{"id":"kyXqgsHD4Sk","m":"How do I stop the race for marks?"}]},{"q":"How did ancient Indian scientists make discoveries without degrees?","v":[{"id":"mKs4E3cHBoU","m":"How did ancient Indian scientists make discoveries?"}]},{"q":"Why is wisdom more than information?","v":[{"id":"63o5ovSqTCo","m":""},{"id":"02JqBFrXQA4","m":""}]},{"q":"How do I become a lifelong learner?","v":[{"id":"63o5ovSqTCo","m":""},{"id":"mKs4E3cHBoU","m":"How do I become curious?"}]},{"q":"Why did the Buddha welcome a disciple who argued with him?","v":[{"id":"5gEcRG81Mto","m":""},{"id":"VEjdOuQQOIY","m":""}]}]},{"n":"Mentoring & leading","b":"How do I bring out the best in others?","qs":[{"q":"People underestimate me because of how I look. What should I do?","v":[{"id":"CJ2F0TmDvBE","m":""},{"id":"vxwJAxyjygU","m":"Why should I not judge people by their appearance?"}]},{"q":"How much should I worry about my appearance?","v":[{"id":"vxwJAxyjygU","m":"Why should I not judge people by their appearance?"},{"id":"CJ2F0TmDvBE","m":""},{"id":"55j35CRzhCA","m":""}]},{"q":"People made fun of me in public. How should I react?","v":[{"id":"vxwJAxyjygU","m":""},{"id":"CJ2F0TmDvBE","m":"How do I value people for what they are inside?"}]},{"q":"How do I give feedback without hurting someone?","v":[{"id":"hkTAxP7Ds-8","m":""},{"id":"8lEzlmfqXNA","m":"How do I help someone change without rejecting them?"},{"id":"gtWH9dt9fv4","m":"Why does scolding without clear expectations not work?"}]},{"q":"Is it fair to scold someone who was never told what to do?","v":[{"id":"gtWH9dt9fv4","m":""},{"id":"hkTAxP7Ds-8","m":"Is it wrong to scold children harshly?"}]},{"q":"How do I encourage a weak student or team member?","v":[{"id":"kHraYmUij0A","m":"How do I encourage a weak student?"},{"id":"ZlkbKPBLO_4","m":"How do I value every member of my team?"},{"id":"U3pM2_8ezdw","m":"How do I motivate my team to perform better?"}]},{"q":"How do I correct someone without them getting defensive?","v":[{"id":"8lEzlmfqXNA","m":""},{"id":"hkTAxP7Ds-8","m":"How should I correct my child or student?"}]},{"q":"My team or my children do not respect me. What should I do?","v":[{"id":"0ty2lvYzmUg","m":"Why does my team or child not respect me?"},{"id":"U3pM2_8ezdw","m":"How can my team give their best?"}]},{"q":"How do I motivate my team to perform better?","v":[{"id":"U3pM2_8ezdw","m":""},{"id":"kHraYmUij0A","m":"How do I motivate someone to do better?"},{"id":"QtAzpEzkQ4Y","m":"How do I stop micromanaging my team?"}]},{"q":"How do I help a shy person open up?","v":[{"id":"ZlkbKPBLO_4","m":"Why should I give people space to open up?"},{"id":"CJ2F0TmDvBE","m":"How do I value people for what they are inside?"}]},{"q":"Should I let my child choose a different career?","v":[{"id":"PraGwArzRXA","m":"How do I let my child choose a different career?"},{"id":"JABCsAPK-y8","m":""},{"id":"HnB1kLmJs0c","m":"Should I push my child towards a career?"}]},{"q":"Why should everyone not be made the same?","v":[{"id":"PraGwArzRXA","m":"Why should everyone not be the same?"},{"id":"JABCsAPK-y8","m":""},{"id":"ZlkbKPBLO_4","m":"I am not included in my group"}]},{"q":"How do I empower people without controlling them?","v":[{"id":"JABCsAPK-y8","m":""},{"id":"U3pM2_8ezdw","m":"How do I motivate my team to perform better?"}]},{"q":"How did Sri Ramakrishna shape Swami Vivekananda?","v":[{"id":"JABCsAPK-y8","m":""}]}]},{"n":"Letting go","b":"How do I let go of control and expectations?","qs":[{"q":"I am a control freak. How do I change?","v":[{"id":"QtAzpEzkQ4Y","m":""},{"id":"pOAFyltKtcU","m":"Why do I need to control others?"}]},{"q":"How do I stop micromanaging my team?","v":[{"id":"QtAzpEzkQ4Y","m":""},{"id":"JABCsAPK-y8","m":""},{"id":"U3pM2_8ezdw","m":"How can my team give their best?"}]},{"q":"Why do I always want things done my way?","v":[{"id":"pOAFyltKtcU","m":""},{"id":"QtAzpEzkQ4Y","m":"How do I delegate work without worrying?"}]},{"q":"Is controlling behaviour a sign of insecurity?","v":[{"id":"pOAFyltKtcU","m":""},{"id":"QtAzpEzkQ4Y","m":"Why do I want to control everything?"}]},{"q":"My parents have too many expectations of me. What do I do?","v":[{"id":"h75NYWcKyGY","m":"My parents have too many expectations from me. What do I do?"},{"id":"otk00B1tEEM","m":""},{"id":"lF88Fjq_8XQ","m":"Why do parents compare their child with other children?"}]},{"q":"Why do expectations spoil relationships?","v":[{"id":"h75NYWcKyGY","m":""},{"id":"otk00B1tEEM","m":""},{"id":"wUz64wbb5dg","m":"How do I stop keeping score in my relationship?"}]},{"q":"Am I being too strict with my child?","v":[{"id":"FJcxgqQxMrY","m":""},{"id":"krdryjDNgCo","m":"How do I say no to my child?"},{"id":"wEtZgyfJ_is","m":"How do I stop shaping my child into what I want?"}]},{"q":"What is a bonsai life?","v":[{"id":"FJcxgqQxMrY","m":""},{"id":"wEtZgyfJ_is","m":""}]},{"q":"Why is my child no longer spontaneous and playful?","v":[{"id":"wEtZgyfJ_is","m":"Why is my child not spontaneous any more?"},{"id":"FJcxgqQxMrY","m":"How do I let my child be natural and playful?"},{"id":"kyXqgsHD4Sk","m":"How do I help my child not take things too seriously?"}]},{"q":"My parents always compare me with my cousin. What should I do?","v":[{"id":"lF88Fjq_8XQ","m":""},{"id":"rJFbVnL7aRE","m":"Why do I compare myself with my friends?"}]},{"q":"How do I stop comparing my two children?","v":[{"id":"lF88Fjq_8XQ","m":""},{"id":"PraGwArzRXA","m":"My child is different from other kids. Is that okay?"}]},{"q":"How do I accept everyone as unique?","v":[{"id":"lF88Fjq_8XQ","m":""},{"id":"ZlkbKPBLO_4","m":"How do I appreciate people who are different?"},{"id":"PraGwArzRXA","m":"How do I allow my child to be different?"}]},{"q":"Why do I always expect something in return?","v":[{"id":"otk00B1tEEM","m":""},{"id":"h75NYWcKyGY","m":"My parents have too many expectations from me. What do I do?"}]},{"q":"Is it wrong to keep account of who gave what at weddings and functions?","v":[{"id":"otk00B1tEEM","m":""}]},{"q":"How do I give from the heart?","v":[{"id":"otk00B1tEEM","m":""},{"id":"i1hjtdRFojo","m":""}]}]},{"n":"Parenting","b":"How do I raise my children well?","qs":[{"q":"My kid does not listen to me. What should I do?","v":[{"id":"zXlRXpPbo2Y","m":""},{"id":"gguh1JUmU_s","m":"Why does my child stop listening to me?"},{"id":"X49MPv6u4t4","m":"Why do I not know my own child?"}]},{"q":"How do I get my child to listen without shouting?","v":[{"id":"zXlRXpPbo2Y","m":"How do I make my child listen without shouting?"},{"id":"gguh1JUmU_s","m":"How do I get my child to listen?"}]},{"q":"My teenage daughter has stopped talking to me. What should I do?","v":[{"id":"X49MPv6u4t4","m":"My teenage daughter has stopped talking to me"},{"id":"g8E4G2wd-TU","m":""}]},{"q":"Am I treating my child like a project?","v":[{"id":"A-NjspIKSO4","m":""},{"id":"HnB1kLmJs0c","m":"How do I stop treating my child as an investment?"}]},{"q":"Is my love for my child based on his marks?","v":[{"id":"HnB1kLmJs0c","m":""},{"id":"A-NjspIKSO4","m":"What does a child really need from parents?"},{"id":"55j35CRzhCA","m":"Am I worth less if I have low marks?"}]},{"q":"My child failed an exam. How should I react?","v":[{"id":"_zq6cX679Dk","m":""},{"id":"kyXqgsHD4Sk","m":"How do I reduce my child's exam stress?"},{"id":"ZKvnEW2yavE","m":"How do I deal with exam results anxiety?"}]},{"q":"How do I stop worrying about results and focus on effort?","v":[{"id":"0qJH8pyx5ac","m":""},{"id":"ZKvnEW2yavE","m":"How do I stop worrying about results?"},{"id":"_zq6cX679Dk","m":"How do I praise effort instead of results?"}]},{"q":"Am I overprotecting my child?","v":[{"id":"krdryjDNgCo","m":""},{"id":"FJcxgqQxMrY","m":"Am I being too strict with my child?"}]},{"q":"I am too busy to spend time with my kids. What do I do?","v":[{"id":"g8E4G2wd-TU","m":""},{"id":"N6QfvMDUvn0","m":"How should parents invest time in children?"},{"id":"X49MPv6u4t4","m":"Why do I not know my own child?"}]},{"q":"How do I reduce my child's exam stress?","v":[{"id":"kyXqgsHD4Sk","m":""},{"id":"ZKvnEW2yavE","m":"How do I deal with exam results anxiety?"},{"id":"-rM0JriXrK4","m":"Why is my child never satisfied?"}]},{"q":"How do I teach my child gratitude and contentment?","v":[{"id":"-rM0JriXrK4","m":"How do I teach gratitude to my child?"},{"id":"NQWOtMfH3-s","m":"How do I find gratitude in life?"}]},{"q":"What values should every child learn?","v":[{"id":"M_wKJda3SeI","m":""},{"id":"N6QfvMDUvn0","m":"How do I give my child good values?"}]}]},{"n":"Relationships & conflict","b":"How do I handle conflict in my relationships?","qs":[{"q":"My husband and I do not fight, but there is no love. What should I do?","v":[{"id":"wUz64wbb5dg","m":"My husband and I do not fight but there is no love. What should I do?"},{"id":"GiGrfpgWtV4","m":"Why should no one have to prove anything at home?"}]},{"q":"Is keeping quiet to avoid fights the same as peace at home?","v":[{"id":"wUz64wbb5dg","m":"Is it okay to keep quiet to avoid fights at home?"},{"id":"GiGrfpgWtV4","m":"How do I make my home peaceful?"}]},{"q":"How do I deal with problems with my in-laws?","v":[{"id":"wUz64wbb5dg","m":""},{"id":"GiGrfpgWtV4","m":""}]},{"q":"How do I make my home a peaceful place?","v":[{"id":"GiGrfpgWtV4","m":"How do I make my home peaceful?"},{"id":"A-NjspIKSO4","m":"Why is my home not peaceful for my children?"},{"id":"wUz64wbb5dg","m":"Is it okay to keep quiet to avoid fights at home?"}]},{"q":"I feel jealous of my colleague. What do I do?","v":[{"id":"uw69QFMZnPw","m":"Why do I feel jealous of my colleague?"},{"id":"rJFbVnL7aRE","m":"How do I feel good about myself without others?"}]},{"q":"I get angry when someone disagrees with me. Why?","v":[{"id":"uw69QFMZnPw","m":""},{"id":"LdY2ShEehpI","m":"How do I handle disagreements at work?"}]},{"q":"How do I deal with a difficult boss?","v":[{"id":"LdY2ShEehpI","m":""},{"id":"uw69QFMZnPw","m":""}]},{"q":"How do I disagree without hurting the relationship?","v":[{"id":"LdY2ShEehpI","m":"How do I argue without hurting relationships?"},{"id":"uw69QFMZnPw","m":"I get angry when someone disagrees with me. Why?"},{"id":"5gEcRG81Mto","m":"Is disagreement with a teacher disrespectful?"}]},{"q":"I am confused about who I am. How do I find clarity?","v":[{"id":"nrxMs7aku_I","m":"How do I find clarity in life?"},{"id":"whGeLOVNoPM","m":"How do I find my true self?"}]},{"q":"How do I forgive someone who hurt me?","v":[{"id":"uZgpGikgZ6I","m":""},{"id":"hfQTt_HD5Qw","m":""}]},{"q":"How do I find peace within myself?","v":[{"id":"uZgpGikgZ6I","m":""},{"id":"nrxMs7aku_I","m":"How do I end conflict within myself?"},{"id":"DUI2zqAFEfI","m":"How do I feel peaceful all the time?"}]},{"q":"What is the story of Sharda Ma and Vivekananda?","v":[{"id":"uZgpGikgZ6I","m":""}]}]}],"vids":{"02JqBFrXQA4":{"t":"When Life Itself Becomes Your Teacher","k":"Video","l":"8:52","d":"Golden Mantras of Capacity Building"},"y-zc9gbhMUo":{"t":"Untie the Rope Behind Your Boat","k":"Video","l":"4:25","d":"Golden Mantras of Capacity Building"},"CJ2F0TmDvBE":{"t":"The Worth They Could Not See","k":"Video","l":"5:17","d":"Effective Mentorship"},"wUz64wbb5dg":{"t":"Beyond Silent Compromise","k":"Video","l":"4:47","d":"Conflict Management"},"voXEF2PkYok":{"t":"Live Your Purpose, Celebrate Life","k":"Video","l":"4:03","d":"Conflict Management"},"uw69QFMZnPw":{"t":"Appreciate, Do Not React","k":"Video","l":"3:07","d":"Conflict Management"},"uZgpGikgZ6I":{"t":"A Life Free of Conflicts","k":"Video","l":"8:21","d":"Conflict Management"},"hkTAxP7Ds-8":{"t":"Guide, Don't Judge","k":"Video","l":"4:58","d":"Effective Mentorship"},"vxwJAxyjygU":{"t":"When Ashtavakra visits Janaka's court","k":"Video","l":"3:33","d":"Effective Mentorship"},"QtAzpEzkQ4Y":{"t":"Control Is Fear, Choose Trust","k":"Video","l":"3:08","d":"Effective Mentorship"},"h75NYWcKyGY":{"t":"Drop the Guns of Expectations","k":"Video","l":"3:25","d":"Effective Mentorship"},"FJcxgqQxMrY":{"t":"Do Not Raise Bonsai Lives","k":"Video","l":"3:06","d":"Effective Mentorship"},"WyTAmWOTypw":{"t":"Learn to flow in situations of life","k":"Video","l":"4:33","d":"Beating Mental Fatigue"},"93lrk9zOOxc":{"t":"The value of a day's leave from work","k":"Video","l":"4:10","d":"Beating Mental Fatigue"},"h49Icq4plTI":{"t":"Learn to flow with situations in life","k":"Video","l":"4:33","d":"Beating Mental Fatigue"},"m2AI7egO-10":{"t":"The Secret of Happiness","k":"Video","l":"8:31","d":"Beating Mental Fatigue"},"NyQWgbAqaAc":{"t":"Make the Most of What You Have","k":"Video","l":"3:50","d":"Work and Life Balance"},"Ttsl6BiZ4BU":{"t":"Living in the present moment","k":"Video","l":"12:33","d":"Work and Life Balance"},"vG2yh1RgXiA":{"t":"Deriving joy from the work that we do","k":"Video","l":"3:11","d":"Work and Life Balance"},"DizSrDQ8AxI":{"t":"Positive attitude towards work","k":"Video","l":"3:35","d":"Work and Life Balance"},"aLZYOBlTlQI":{"t":"Importance of means to reach the end","k":"Video","l":"5:11","d":"Work and Life Balance"},"dIsReUS63O4":{"t":"Work from Heart","k":"Video","l":"4:12","d":"Work and Life Balance"},"sINEClCI-CQ":{"t":"Deciding the next step","k":"Video","l":"6:02","d":"Work and Life Balance"},"_zq6cX679Dk":{"t":"Warriors Not Just Winners","k":"Video","l":"4:33","d":"Effective Parenting"},"N6QfvMDUvn0":{"t":"Building the Next Generation","k":"Video","l":"3:23","d":"Effective Parenting"},"A-NjspIKSO4":{"t":"Parenting Is Not Managing","k":"Video","l":"3:11","d":"Effective Parenting"},"gguh1JUmU_s":{"t":"When Every Word Is an Instruction","k":"Video","l":"3:42","d":"Effective Parenting"},"X49MPv6u4t4":{"t":"Know Your Child","k":"Video","l":"5:35","d":"Effective Parenting"},"krdryjDNgCo":{"t":"Become a Support, Not a Crutch","k":"Video","l":"4:22","d":"Effective Parenting"},"kyXqgsHD4Sk":{"t":"Life Is a Play","k":"Video","l":"4:31","d":"Effective Parenting"},"-rM0JriXrK4":{"t":"Celebrate the Journey","k":"Video","l":"3:19","d":"Effective Parenting"},"KzZqsP4cRnY":{"t":"The Grace of Presence","k":"Short","l":"","d":"Golden Mantras of Capacity Building"},"LdY2ShEehpI":{"t":"Ideas May Clash, People Need Not","k":"Short","l":"","d":"Conflict Management"},"nrxMs7aku_I":{"t":"Find Your Truth, End the Conflict","k":"Short","l":"","d":"Conflict Management"},"gtWH9dt9fv4":{"t":"Be Clear Before You Correct","k":"Short","l":"","d":"Effective Mentorship"},"kHraYmUij0A":{"t":"Build on Strengths, Not Faults","k":"Short","l":"","d":"Effective Mentorship"},"pOAFyltKtcU":{"t":"Control Is Fear, Choose Trust","k":"Short","l":"","d":"Effective Mentorship"},"wEtZgyfJ_is":{"t":"Don't Raise Bonsai Lives","k":"Short","l":"","d":"Effective Mentorship"},"lF88Fjq_8XQ":{"t":"Let People Live","k":"Short","l":"","d":"Effective Mentorship"},"5gEcRG81Mto":{"t":"The disciple who argued","k":"Short","l":"","d":"Effective Mentorship"},"U3pM2_8ezdw":{"t":"Trust Sets Potential Free","k":"Short","l":"","d":"Effective Mentorship"},"0ty2lvYzmUg":{"t":"Respect Cannot Be Imposed","k":"Short","l":"","d":"Effective Mentorship"},"8lEzlmfqXNA":{"t":"Accept First, Then Correct","k":"Short","l":"","d":"Effective Mentorship"},"PraGwArzRXA":{"t":"Break the Mould","k":"Short","l":"","d":"Effective Mentorship"},"ZlkbKPBLO_4":{"t":"Every Person Is a Gift","k":"Short","l":"","d":"Effective Mentorship"},"whGeLOVNoPM":{"t":"Who Am I","k":"Short","l":"","d":"Beating Mental Fatigue"},"0WiQSnKy4sI":{"t":"Stop Fighting, Start Flowing","k":"Short","l":"","d":"Beating Mental Fatigue"},"DUI2zqAFEfI":{"t":"Happiness Without Preconditions","k":"Short","l":"","d":"Beating Mental Fatigue"},"hfQTt_HD5Qw":{"t":"The Power of Acceptance","k":"Short","l":"","d":"Beating Mental Fatigue"},"WEtcBjGUlcc":{"t":"The Exhausting Chase","k":"Short","l":"","d":"Beating Mental Fatigue"},"WkmoiIXzTIE":{"t":"You are divine","k":"Short","l":"","d":"The True Art of Self-Love"},"SZSyUSgcfww":{"t":"Bliss is our inherent nature","k":"Short","l":"","d":"The True Art of Self-Love"},"S4aaVuF4WRU":{"t":"How negative self talks affect us","k":"Short","l":"","d":"The True Art of Self-Love"},"_WUeYMJ61P0":{"t":"Joy that creates wonders","k":"Short","l":"","d":"The True Art of Self-Love"},"m7bv7qAsvOY":{"t":"Love yourself without preconditions","k":"Short","l":"","d":"The True Art of Self-Love"},"F-cQJtjD4rw":{"t":"Love yourself","k":"Short","l":"","d":"The True Art of Self-Love"},"UAqDg81Cc0c":{"t":"Need for external validation","k":"Short","l":"","d":"The True Art of Self-Love"},"8SoaX4kQeXw":{"t":"Perfection exists within us","k":"Short","l":"","d":"The True Art of Self-Love"},"rJFbVnL7aRE":{"t":"Seeking external validation","k":"Short","l":"","d":"The True Art of Self-Love"},"kVzPJOUxL9Y":{"t":"Sitting on a treasure","k":"Short","l":"","d":"The True Art of Self-Love"},"r59oT7xJWp4":{"t":"We are a part of nature's plan","k":"Short","l":"","d":"The True Art of Self-Love"},"UbFi_ZRbNZA":{"t":"Create your happiness","k":"Short","l":"","d":"The True Art of Self-Love"},"NQWOtMfH3-s":{"t":"Celebrate your life","k":"Short","l":"","d":"The True Art of Self-Love"},"Eq9lckkSf9Y":{"t":"Work with passion","k":"Short","l":"","d":"Work and Life Balance"},"1FQjXjZ5Dxo":{"t":"Fueling life's journey","k":"Short","l":"","d":"Work and Life Balance"},"dGUdnivJvhc":{"t":"Purpose of life","k":"Short","l":"","d":"Work and Life Balance"},"dUTYrmnnNv8":{"t":"Choose positive thinking","k":"Short","l":"","d":"Work and Life Balance"},"zXlRXpPbo2Y":{"t":"When Every Word Is an Instruction","k":"Short","l":"","d":"Effective Parenting"},"g8E4G2wd-TU":{"t":"Give Time to Kids","k":"Short","l":"","d":"Effective Parenting"},"HnB1kLmJs0c":{"t":"Parenting Is Not Managing","k":"Short","l":"","d":"Effective Parenting"},"M_wKJda3SeI":{"t":"Building the Next Generation","k":"Short","l":"","d":"Effective Parenting"},"ZKvnEW2yavE":{"t":"Effort Over Outcome","k":"Short","l":"","d":"Effective Parenting"},"GiGrfpgWtV4":{"t":"Home Where No One Has to Prove Anything","k":"Short","l":"","d":"Effective Parenting"},"faxJt3TL7Tg":{"t":"The Pursuit of Perfection","k":"Short","l":"","d":"Beyond the Rat Race"},"55j35CRzhCA":{"t":"Your true worth","k":"Short","l":"","d":"Beyond the Rat Race"},"PsmqnmKNEhs":{"t":"Pursuers of Truth","k":"Short","l":"","d":"Beyond the Rat Race"},"VEjdOuQQOIY":{"t":"The Courage to Question","k":"Short","l":"","d":"Beyond the Rat Race"},"mKs4E3cHBoU":{"t":"Minds That Discovered","k":"Short","l":"","d":"Beyond the Rat Race"},"eO7HlonODeE":{"t":"The Rat Race Has No Finish Line","k":"Short","l":"","d":"Beyond the Rat Race"},"ambfPyMy67o":{"t":"A Precious Rare Life","k":"Short","l":"","d":"Beyond the Rat Race"},"63o5ovSqTCo":{"t":"Devoted to Wisdom","k":"Short","l":"","d":"Beyond the Rat Race"},"otk00B1tEEM":{"t":"Drop the Bundle of Expectations","k":"Video","l":"","d":"Golden Mantras of Capacity Building"},"JABCsAPK-y8":{"t":"Give Wings, Not Moulds","k":"Video","l":"","d":"Golden Mantras of Capacity Building"},"kIpvh3-EfGw":{"t":"Build the Strength Within","k":"Video","l":"","d":"Golden Mantras of Capacity Building"},"i1hjtdRFojo":{"t":"What Am I Getting?","k":"Video","l":"","d":"Golden Mantras of Capacity Building"},"Mz3EmwZcdxo":{"t":"Distraction Is a Weakness of the Mind","k":"Video","l":"","d":"Golden Mantras of Capacity Building"},"esKtDjgC9eQ":{"t":"Know That You Are Complete","k":"Short","l":"","d":"Golden Mantras of Capacity Building"},"djYpGDxcTVo":{"t":"What Does Your Heart Beat For?","k":"Short","l":"","d":"Golden Mantras of Capacity Building"},"0qJH8pyx5ac":{"t":"Lose Yourself in the Work","k":"Short","l":"","d":"Golden Mantras of Capacity Building"}}}</script><script id="vsm-app">
+{
+const FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600&display=swap">';
+const SKEL = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
+const SC = '<' + '/script>', ST = '<' + '/style>';
+const SHELL = `<div class="vsmb" id="vsmb"><div class="wrap">
+ <header>
+  <div class="kicker">VSM Motivational Discourse · Vivekanand Swadhyay Mandal</div>
+  <h1>Find Your Answer</h1>
+  <p class="lede">Pick a theme, then a question. You will see the talks of <b>Dr. Shivendra Kumar Kashyap</b> that answer it best, the closest match first.</p>
+  <div class="tools" id="vsmb-tools" hidden></div>
+ </header>
+ <div class="bar" id="vsmb-bar" hidden></div>
+ <main id="vsmb-main" aria-live="polite"></main>
+ <p class="foot">More talks on <a href="https://www.youtube.com/@vsmmotivationaldiscourse12" target="_blank" rel="noopener">YouTube</a> and the <a href="https://vsmmotivationaldiscourse.blogspot.com/" target="_blank" rel="noopener">VSM blog</a>.</p>
+</div><div class="toast" id="vsmb-toast" hidden></div><div id="vsmb-modal"></div></div>`;
+
+const ROOT = document.getElementById('vsmb-root');
+const MODE = ROOT.dataset.mode || '';
+let fileH = null;
+ROOT.innerHTML = SHELL;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const url = (id, v) => (v && v.k === 'Short' ? 'https://www.youtube.com/shorts/' : 'https://www.youtube.com/watch?v=') + id;
+const SHOW = 3;
+
+let D = JSON.parse($('vsm-data').textContent);
+let savedJSON = JSON.stringify(D);
+let st = { mode: 'themes', ti: -1 };
+let edit = false, undo = [], artifact = null, downloads = null, canEdit = false, armed = null, armT = 0;
+const DKEY = 'vsm-find-draft';
+let draft0 = null; try { const s = localStorage.getItem(DKEY); if (s && s !== savedJSON) draft0 = s; } catch (e) {}
+
+const dirty = () => JSON.stringify(D) !== savedJSON;
+function store() { try { if (dirty()) localStorage.setItem(DKEY, JSON.stringify(D)); else localStorage.removeItem(DKEY); } catch (e) {} }
+function snap() { undo.push(JSON.stringify(D)); if (undo.length > 80) undo.shift(); }
+function change(fn) { snap(); fn(); store(); render(); }
+function toast(msg) { const t = $('vsmb-toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2600); }
+function uses(id) { let n = 0; D.themes.forEach(t => t.qs.forEach(q => q.v.forEach(l => { if (l.id === id) n++; }))); return n; }
+function move(arr, i, d) { const j = i + d; if (j < 0 || j >= arr.length) return; const x = arr[i]; arr[i] = arr[j]; arr[j] = x; }
+function vmeta(v) { return [v.k === 'Short' ? 'Short' : 'Video', v.l, v.d].filter(Boolean).map(esc).join(' · '); }
+
+/* ---------- view (what readers see) ---------- */
+function card(l, i) {
+  const v = D.vids[l.id]; if (!v) return '';
+  return `<a class="vc" href="${url(l.id, v)}" target="_blank" rel="noopener">
+   <div class="th2"><span class="ttl">${esc(v.t)}</span><img src="https://i.ytimg.com/vi/${encodeURIComponent(l.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">${i === 0 ? '<span class="badge">Best match</span>' : ''}<span class="play"></span></div>
+   <div class="vb"><span class="vt">${esc(v.t)}</span><span class="vm">${vmeta(v)}</span>${l.m ? `<span class="vw">This talk answers: ${esc(l.m)}</span>` : ''}</div></a>`;
+}
+const liveQs = t => t.qs.filter(q => q.q.trim() && q.v.some(l => D.vids[l.id]));
+function themesHTML() {
+  const list = D.themes.map((t, i) => ({ t, i })).filter(x => edit || liveQs(x.t).length);
+  return `<section aria-label="Themes"><div class="grid">${list.map(({ t, i }) => `<button type="button" class="th" data-act="theme" data-i="${i}"><span class="nm">${esc(t.n || 'Untitled theme')}</span><span class="bq">${esc(t.b)}</span><span class="ct">${edit ? t.qs.length + ' questions · ' + t.qs.filter(q => q.ok).length + ' checked' : liveQs(t).length + ' questions'}</span></button>`).join('')}${edit ? '<button type="button" class="th add" data-act="addTheme"><span class="nm">+ Add a theme</span></button>' : ''}</div></section>`;
+}
+function themeViewHTML(t) {
+  const qs = liveQs(t);
+  return `<section class="panel"><div class="ph"><button class="back" type="button" data-act="home">← All themes</button><div style="flex-basis:100%"><h2>${esc(t.n)}</h2><p>${esc(t.b)}</p></div></div>
+  <ul class="qs">${qs.map((q, j) => `<li><button type="button" class="qb" aria-expanded="false" data-act="q" data-j="${j}">${esc(q.q)}</button><div class="vids" id="vsmb-v${j}" hidden></div></li>`).join('')}</ul></section>`;
+}
+
+/* ---------- editor ---------- */
+function themeEditHTML(t, ti) {
+  const del = armed === 'theme' + ti;
+  return `<section class="panel">
+  <div class="ph"><button class="back" type="button" data-act="home">← All themes</button>
+   <div class="row"><button class="ib" type="button" data-act="mvTheme" data-d="-1" title="Move theme earlier" aria-label="Move theme earlier" ${ti === 0 ? 'disabled' : ''}>←</button><button class="ib" type="button" data-act="mvTheme" data-d="1" title="Move theme later" aria-label="Move theme later" ${ti === D.themes.length - 1 ? 'disabled' : ''}>→</button><button class="btn2 danger ${del ? 'arm' : ''}" type="button" data-act="delTheme">${del ? `Delete theme and its ${t.qs.length} questions?` : 'Delete theme'}</button></div></div>
+  <div class="edh"><label class="lbl">Theme name<input type="text" data-f="tn" value="${esc(t.n)}"></label><label class="lbl">Broad question<input type="text" data-f="tb" value="${esc(t.b)}"></label></div>
+  <p class="lbl" style="margin:0">The order of videos is their priority. Readers see the first ${SHOW}; the rest stay saved but hidden.</p>
+  <ol class="eq">${t.qs.map((q, j) => `<li class="eqi">
+   <div class="eqh"><span class="num">${j + 1}</span><input type="text" data-f="q" data-j="${j}" value="${esc(q.q)}" aria-label="Question ${j + 1}" placeholder="Type the question">
+    <button class="ib" type="button" data-act="mvQ" data-j="${j}" data-d="-1" aria-label="Move question up" title="Move up" ${j === 0 ? 'disabled' : ''}>↑</button><button class="ib" type="button" data-act="mvQ" data-j="${j}" data-d="1" aria-label="Move question down" title="Move down" ${j === t.qs.length - 1 ? 'disabled' : ''}>↓</button><button class="ib del" type="button" data-act="delQ" data-j="${j}" aria-label="Delete question" title="Delete question">✕</button></div>
+   <label class="chk"><input type="checkbox" data-act="ok" data-j="${j}" ${q.ok ? 'checked' : ''}> I have checked this question and its videos</label>
+   <div class="lks">${q.v.length ? q.v.map((l, k) => { const v = D.vids[l.id] || { t: '(missing video)' }; return `<div class="lk ${k >= SHOW ? 'extra' : ''}"><span class="rk">${k + 1}</span><span class="lt">${esc(v.t)}<small>${vmeta(v)}${k >= SHOW ? ' · hidden, only the first ' + SHOW + ' show' : ''}</small></span>
+     <span class="acts"><a class="ib" href="${url(l.id, D.vids[l.id])}" target="_blank" rel="noopener" aria-label="Watch on YouTube" title="Watch on YouTube">▶</a><button class="ib" type="button" data-act="mvL" data-j="${j}" data-k="${k}" data-d="-1" aria-label="Higher priority" title="Higher priority" ${k === 0 ? 'disabled' : ''}>↑</button><button class="ib" type="button" data-act="mvL" data-j="${j}" data-k="${k}" data-d="1" aria-label="Lower priority" title="Lower priority" ${k === q.v.length - 1 ? 'disabled' : ''}>↓</button><button class="ib del" type="button" data-act="unlink" data-j="${j}" data-k="${k}" aria-label="Remove this video from the question" title="Remove from this question">✕</button></span>
+     <span class="note2"><input type="text" data-f="m" data-j="${j}" data-k="${k}" value="${esc(l.m)}" placeholder="This talk answers… (optional line shown on the card)" aria-label="Line shown on the card"></span></div>`; }).join('') : '<div class="empty">No video linked yet, so readers will not see this question.</div>'}</div>
+   <div class="pick"><input type="search" data-pick="${j}" placeholder="Link a video: type part of its title" aria-label="Search videos to link"><div class="res" id="vsmb-res${j}"></div></div>
+  </li>`).join('')}</ol>
+  <div class="row"><button class="btn" type="button" data-act="addQ">+ Add a question</button></div></section>`;
+}
+function libHTML() {
+  const ids = Object.keys(D.vids).sort((a, b) => D.vids[a].t.localeCompare(D.vids[b].t));
+  const ds = [...new Set(ids.map(id => D.vids[id].d).filter(Boolean))].sort();
+  const f = (st.lf || '').toLowerCase();
+  const shown = ids.filter(id => !f || D.vids[id].t.toLowerCase().includes(f) || id.toLowerCase().includes(f));
+  return `<section class="panel"><div class="ph"><button class="back" type="button" data-act="home">← All themes</button><div style="flex-basis:100%"><h2>Videos</h2><p>${ids.length} videos. Add a new one here, then link it to questions from a theme.</p></div></div>
+  <datalist id="vsmb-ds">${ds.map(d => `<option value="${esc(d)}">`).join('')}</datalist>
+  <form class="addv" id="vsmb-addv"><label class="lbl u">YouTube link<input type="text" name="u" placeholder="https://youtu.be/… or /shorts/…" value="${esc(st.nu || '')}"></label><label class="lbl t">Title<input type="text" name="t" value="${esc(st.nt || '')}"></label><label class="lbl">Type<select name="k"><option>Video</option><option>Short</option></select></label><label class="lbl">Length<input type="text" name="l" placeholder="5:30"></label><label class="lbl">Discourse<input type="text" name="d" list="vsmb-ds" placeholder="Golden Mantras…"></label>
+   <div class="row" style="grid-column:1/-1"><button class="btn" type="submit">+ Add video</button><span class="err" id="vsmb-err"></span></div></form>
+  <input type="search" id="vsmb-lf" placeholder="Filter videos by title" value="${esc(st.lf || '')}" aria-label="Filter videos">
+  <div class="lib">${shown.map(id => { const v = D.vids[id], n = uses(id), del = armed === 'vid' + id; return `<div class="li"><label class="lbl t">Title<input type="text" data-f="vt" data-id="${esc(id)}" value="${esc(v.t)}"></label><label class="lbl">Type<select data-f="vk" data-id="${esc(id)}"><option ${v.k !== 'Short' ? 'selected' : ''}>Video</option><option ${v.k === 'Short' ? 'selected' : ''}>Short</option></select></label><label class="lbl">Length<input type="text" data-f="vl" data-id="${esc(id)}" value="${esc(v.l)}"></label><label class="lbl">Discourse<input type="text" list="vsmb-ds" data-f="vd" data-id="${esc(id)}" value="${esc(v.d)}"></label>
+   <div class="row"><span class="use">In ${n} question${n === 1 ? '' : 's'}</span><a class="btn2" href="${url(id, v)}" target="_blank" rel="noopener">Open</a><button class="btn2 danger ${del ? 'arm' : ''}" type="button" data-act="delVid" data-id="${esc(id)}">${del ? 'Click again to delete' : 'Delete'}</button></div></div>`; }).join('') || '<p class="lbl">No video matches.</p>'}</div></section>`;
+}
+
+/* ---------- chrome ---------- */
+function tools() {
+  const el = $('vsmb-tools');
+  const note = draft0 && !undo.length ? `<div class="note">You have unsaved edits from before.<button class="btn2" type="button" data-act="restore">Restore them</button><button class="btn2" type="button" data-act="dropDraft">Throw away</button></div>` : '';
+  if (!canEdit || (edit && !note)) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = (edit ? '' : `<button class="btn" type="button" data-act="edit">Edit questions and videos</button>`) + note;
+}
+function bar() {
+  const el = $('vsmb-bar');
+  if (!edit) { el.hidden = true; return; }
+  el.hidden = false;
+  const d = dirty();
+  el.innerHTML = `<span class="st"><b>Editing.</b> ${d ? 'Unsaved changes.' : 'All changes saved.'}</span>
+   <button class="btn2 ${st.mode === 'lib' ? '' : 'on'}" type="button" data-act="home">Themes</button><button class="btn2 ${st.mode === 'lib' ? 'on' : ''}" type="button" data-act="lib">Videos</button>
+   <button class="btn2" type="button" data-act="undo" ${undo.length ? '' : 'disabled'}>Undo</button>
+   <button class="btn2" type="button" data-act="discard" ${d ? '' : 'disabled'}>Discard</button>
+   <button class="btn2" type="button" data-act="blogger">Blogger code</button>
+   <button class="btn" type="button" data-act="save" ${d || (MODE === 'app' && !fileH) ? '' : 'disabled'}>${MODE === 'app' ? 'Save file' : 'Save'}</button>
+   <button class="btn2" type="button" data-act="done">${MODE === 'app' ? 'Preview' : 'Done'}</button>`;
+}
+function render() {
+  const m = $('vsmb-main');
+  if (st.mode === 'lib' && edit) m.innerHTML = libHTML();
+  else if (st.mode === 'theme' && D.themes[st.ti]) m.innerHTML = edit ? themeEditHTML(D.themes[st.ti], st.ti) : themeViewHTML(D.themes[st.ti]);
+  else { st.mode = 'themes'; m.innerHTML = themesHTML(); }
+  bar(); tools();
+}
+const top = () => $('vsmb').scrollIntoView({ block: 'start' });
+
+/* ---------- output: the page itself, and the Blogger code ---------- */
+const css = () => $('vsm-css').textContent;
+const app = () => $('vsm-app').textContent;
+const dataTag = () => '<script type="application/json" id="vsm-data">' + JSON.stringify(D).replace(/</g, '\\u003c') + SC;
+const body = m => FONT + '<style id="vsm-css">' + css() + ST + '<div id="vsmb-root"' + (m ? ' data-mode="' + m + '"' : '') + '></div>' + dataTag() + '<script id="vsm-app">' + app() + SC;
+const pageHTML = () => SKEL + '<title>VSM Discourse App</title>' + body('') + '</body></html>';
+const appHTML = () => SKEL + '<title>VSM Find Your Answer – Editor</title>' + body('app') + '</body></html>';
+const bloggerHTML = () => body('');
+
+async function saveFile() {
+  const html = appHTML(), name = 'VSM_Find_Your_Answer_App.html';
+  try {
+    if (window.showSaveFilePicker) {
+      if (!fileH) fileH = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'Web page', accept: { 'text/html': ['.html'] } }] });
+      const w = await fileH.createWritable(); await w.write(html); await w.close();
+      toast('Saved to ' + fileH.name);
+    } else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      toast('Saved a new copy to your Downloads. Open that copy next time.');
+    }
+    savedJSON = JSON.stringify(D); try { localStorage.removeItem(DKEY); } catch (e) {} render();
+  } catch (e) { if (!e || e.name !== 'AbortError') toast('Could not save the file. Try again.'); }
+}
+async function save() {
+  if (MODE === 'app') return saveFile();
+  if (!artifact) { toast(inClaude ? 'Saving is not ready yet. Wait a few seconds and try again, or use Blogger code.' : 'Saving works only on the page inside Claude. Use Blogger code to take your changes.'); return; }
+  try { sessionStorage.setItem(DKEY, JSON.stringify(D)); } catch (e) {}
+  try {
+    await artifact.publish(pageHTML());
+    savedJSON = JSON.stringify(D); try { localStorage.removeItem(DKEY); } catch (e) {}
+    toast('Saved'); render();
+  } catch (e) {
+    const c = e && e.code;
+    if (c === 'conflict') toast('A newer version was saved elsewhere. The page is reloading; your edits are kept to restore.');
+    else if (c === 'not_writer' || c === 'not_granted' || c === 'not_declared') { toast('This view cannot save the page.'); canEdit = false; }
+    else if (c === 'rate_limited') toast('Saving too often. Wait a moment, then save again.');
+    else toast('Could not save (' + (c || 'error') + '). Your edits are still here.');
+  }
+}
+function showCode() {
+  const code = bloggerHTML();
+  $('vsmb-modal').innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="Blogger code"><div><h2 style="margin:0;font:700 30px/1.1 var(--fd);color:var(--ink)">Code for Blogger</h2>
+   <p style="margin:0">On Blogger, open the page, switch to <b>HTML view</b>, replace everything with this code and publish. ${dirty() ? '<b>This includes your unsaved changes.</b>' : ''}</p>
+   <textarea readonly id="vsmb-code"></textarea><div class="row"><button class="btn" type="button" data-act="copy">Copy code</button>${downloads ? '<button class="btn2" type="button" data-act="dl">Download as file</button>' : ''}<button class="btn2" type="button" data-act="close">Close</button></div></div></div>`;
+  $('vsmb-code').value = code;
+}
+function parseYT(s) {
+  s = s.trim();
+  let m = s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);
+  if (m) return { id: m[1], short: /\/shorts\//.test(s) };
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return { id: s, short: false };
+  return null;
+}
+
+/* ---------- events ---------- */
+ROOT.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, t = D.themes[st.ti], j = +b.dataset.j, k = +b.dataset.k, dd = +b.dataset.d;
+  if (a !== 'delTheme' && a !== 'delVid') armed = null;
+  switch (a) {
+    case 'theme': st = { mode: 'theme', ti: +b.dataset.i }; render(); top(); break;
+    case 'home': st = { mode: 'themes', ti: -1 }; render(); top(); break;
+    case 'lib': st = { mode: 'lib', ti: -1 }; render(); break;
+    case 'q': { const box = $('vsmb-v' + j), open = b.getAttribute('aria-expanded') === 'true';
+      if (!open && !box.innerHTML) box.innerHTML = liveQs(t)[j].v.filter(l => D.vids[l.id]).slice(0, SHOW).map(card).join('');
+      b.setAttribute('aria-expanded', String(!open)); box.hidden = open; break; }
+    case 'edit': edit = true; render(); break;
+    case 'done': edit = false; if (st.mode === 'lib') st = { mode: 'themes', ti: -1 }; render(); if (dirty()) toast(MODE === 'app' ? 'Preview of what readers see. Your changes are not saved yet.' : 'You have unsaved changes. Click Edit, then Save.'); break;
+    case 'restore': try { snap(); D = JSON.parse(draft0); } catch (er) {} draft0 = null; edit = true; render(); break;
+    case 'dropDraft': try { localStorage.removeItem(DKEY); } catch (er) {} draft0 = null; render(); break;
+    case 'addTheme': change(() => { D.themes.push({ n: 'New theme', b: '', qs: [] }); st = { mode: 'theme', ti: D.themes.length - 1 }; }); top(); break;
+    case 'mvTheme': change(() => { move(D.themes, st.ti, dd); const n = st.ti + dd; if (n >= 0 && n < D.themes.length) st.ti = n; }); break;
+    case 'delTheme': if (armed !== 'theme' + st.ti) { armed = 'theme' + st.ti; clearTimeout(armT); armT = setTimeout(() => { armed = null; render(); }, 4000); render(); }
+      else { armed = null; change(() => { D.themes.splice(st.ti, 1); st = { mode: 'themes', ti: -1 }; }); toast('Theme deleted. Undo brings it back.'); } break;
+    case 'addQ': change(() => t.qs.push({ q: '', v: [] })); { const ins = ROOT.querySelectorAll('.eqh input'); ins[ins.length - 1].focus(); } break;
+    case 'ok': change(() => { t.qs[j].ok = !t.qs[j].ok; }); break;
+    case 'mvQ': change(() => move(t.qs, j, dd)); break;
+    case 'delQ': change(() => t.qs.splice(j, 1)); toast('Question deleted. Undo brings it back.'); break;
+    case 'mvL': change(() => move(t.qs[j].v, k, dd)); break;
+    case 'unlink': change(() => t.qs[j].v.splice(k, 1)); break;
+    case 'link': change(() => t.qs[j].v.push({ id: b.dataset.id, m: '' })); { const p = ROOT.querySelector(`[data-pick="${j}"]`); if (p) p.focus(); } break;
+    case 'newVid': st = { mode: 'lib', ti: -1, nt: b.dataset.t || '' }; render(); top(); break;
+    case 'delVid': { const id = b.dataset.id; if (armed !== 'vid' + id) { armed = 'vid' + id; clearTimeout(armT); armT = setTimeout(() => { armed = null; render(); }, 4000); render(); }
+      else { armed = null; change(() => { delete D.vids[id]; D.themes.forEach(th => th.qs.forEach(q => { q.v = q.v.filter(l => l.id !== id); })); }); toast('Video deleted and unlinked. Undo brings it back.'); } break; }
+    case 'undo': if (undo.length) { D = JSON.parse(undo.pop()); store(); if (st.mode === 'theme' && !D.themes[st.ti]) st = { mode: 'themes', ti: -1 }; render(); } break;
+    case 'discard': snap(); D = JSON.parse(savedJSON); store(); if (st.mode === 'theme' && !D.themes[st.ti]) st = { mode: 'themes', ti: -1 }; render(); toast('Changes discarded. Undo brings them back.'); break;
+    case 'save': save(); break;
+    case 'blogger': showCode(); break;
+    case 'close': $('vsmb-modal').innerHTML = ''; break;
+    case 'copy': { const ta = $('vsmb-code'); try { await navigator.clipboard.writeText(ta.value); toast('Copied. Paste it into Blogger’s HTML view.'); } catch (er) { ta.focus(); ta.select(); toast('Press Ctrl+C (or Cmd+C) to copy the selected code.'); } break; }
+    case 'dl': try { await downloads.save({ filename: 'VSM_Find_Your_Answer_for_Blogger.html', data: $('vsmb-code').value }); } catch (er) { if (er && er.code !== 'declined') toast('Download is not available here. Use Copy code.'); } break;
+  }
+});
+let pre = null;
+ROOT.addEventListener('focusin', e => { if (e.target.dataset && e.target.dataset.f) pre = JSON.stringify(D); });
+ROOT.addEventListener('input', e => {
+  const el = e.target, f = el.dataset.f;
+  if (el.dataset.pick != null) { pickRes(+el.dataset.pick, el.value); return; }
+  if (el.id === 'vsmb-lf') { st.lf = el.value; const pos = el.selectionStart; render(); const n = $('vsmb-lf'); n.focus(); n.setSelectionRange(pos, pos); return; }
+  if (!f) return;
+  const t = D.themes[st.ti], j = +el.dataset.j, k = +el.dataset.k, v = D.vids[el.dataset.id];
+  if (f === 'tn') t.n = el.value; else if (f === 'tb') t.b = el.value; else if (f === 'q') t.qs[j].q = el.value;
+  else if (f === 'm') t.qs[j].v[k].m = el.value;
+  else if (v) { if (f === 'vt') v.t = el.value; else if (f === 'vk') v.k = el.value; else if (f === 'vl') v.l = el.value; else if (f === 'vd') v.d = el.value; }
+  store(); bar();
+});
+ROOT.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.f) { if (pre && pre !== JSON.stringify(D)) { undo.push(pre); bar(); } pre = JSON.stringify(D); if (e.target.tagName === 'SELECT') e.target.dispatchEvent(new Event('input', { bubbles: true })); } });
+function pickRes(j, s) {
+  const box = $('vsmb-res' + j); s = s.trim().toLowerCase();
+  if (!s) { box.innerHTML = ''; return; }
+  const have = new Set(D.themes[st.ti].qs[j].v.map(l => l.id));
+  const words = s.split(/\s+/);
+  const hits = Object.keys(D.vids).filter(id => !have.has(id) && words.every(w => (D.vids[id].t + ' ' + D.vids[id].d + ' ' + id).toLowerCase().includes(w))).slice(0, 10);
+  box.innerHTML = hits.map(id => `<button type="button" data-act="link" data-j="${j}" data-id="${esc(id)}">${esc(D.vids[id].t)} <small>${vmeta(D.vids[id])}</small></button>`).join('') + `<button type="button" data-act="newVid" data-t="${esc(s)}"><small>Not here? </small>+ Add a new video to the library</button>`;
+}
+ROOT.addEventListener('submit', e => {
+  if (e.target.id !== 'vsmb-addv') return; e.preventDefault();
+  const fd = new FormData(e.target), err = $('vsmb-err'), p = parseYT(fd.get('u') || ''), title = (fd.get('t') || '').trim();
+  if (!p) { err.textContent = 'Paste a YouTube link (or the 11-letter video id).'; return; }
+  if (D.vids[p.id]) { err.textContent = 'That video is already in the library: ' + D.vids[p.id].t; return; }
+  if (!title) { err.textContent = 'Give the video a title.'; return; }
+  change(() => { D.vids[p.id] = { t: title, k: p.short ? 'Short' : fd.get('k'), l: (fd.get('l') || '').trim(), d: (fd.get('d') || '').trim() }; st.nt = ''; st.nu = ''; st.lf = ''; });
+  toast('Added. Open a theme to link it to questions.');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('vsmb-modal').innerHTML) $('vsmb-modal').innerHTML = ''; });
+
+render();
+try { const s = sessionStorage.getItem(DKEY); if (s && s !== savedJSON) { localStorage.setItem(DKEY, s); draft0 = s; render(); } sessionStorage.removeItem(DKEY); } catch (e) {}
+
+let inClaude = false;
+function hook() {
+  if (inClaude || !(window.claude && typeof window.claude.use === 'function')) return false;
+  inClaude = true; canEdit = true; render();
+  claude.use('artifact').then(a => { artifact = a; }).catch(() => {});
+  claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
+  claude.use('user').then(async u => { let ok = null; try { ok = u ? await u.canEdit() : null; } catch (e) {} if (ok === false && !edit) { canEdit = false; render(); } }).catch(() => {});
+  return true;
+}
+canEdit = MODE === 'app' || /(^|#)edit$/.test(location.hash);
+if (MODE === 'app') { edit = true; window.addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } }); }
+render();
+if (!hook()) { let n = 0; const iv = setInterval(() => { if (hook() || ++n > 40) clearInterval(iv); }, 250); }
+window.addEventListener('hashchange', () => { if (/(^|#)edit$/.test(location.hash)) { canEdit = true; render(); } });
+}
+</script></body></html>
